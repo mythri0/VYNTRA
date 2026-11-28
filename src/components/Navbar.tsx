@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+﻿import React, { useState, useRef, useEffect } from 'react';
 import { VyntraLogo } from './VyntraLogo';
 import { analytics } from '../services/analyticsService';
 import {
@@ -498,7 +498,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, currentU
                   />
 
                   {/* Centered container with responsive margins */}
-                  <div className="w-full max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8">
+                  <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="bg-white rounded-2xl shadow-2xl border border-slate-200/90 ring-1 ring-slate-900/5 overflow-hidden flex flex-col">
                       
                       {/* Two-Column Flex Layout */}
@@ -628,7 +628,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, currentU
                                     <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                                     <span>{rec}</span>
                                     {i < selectedOutcome.recommendedFor.length - 1 && (
-                                      <span className="text-slate-300">•</span>
+                                      <span className="text-slate-300">â€¢</span>
                                     )}
                                   </span>
                                 ))}
@@ -640,7 +640,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, currentU
                                     <CheckCircle2 className="w-3 h-3 text-blue-600" />
                                     <span>{imp}</span>
                                     {i < selectedOutcome.businessImpact.length - 1 && (
-                                      <span className="text-slate-300">•</span>
+                                      <span className="text-slate-300">â€¢</span>
                                     )}
                                   </span>
                                 ))}
@@ -710,7 +710,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, currentU
                     onClick={() => setActiveMenu(null)}
                   />
 
-                  <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 pt-1">
+                  <div className="max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 pt-1">
                     <div className="bg-white rounded-2xl shadow-xl border border-slate-200/90 ring-1 ring-slate-900/5 overflow-hidden flex flex-col">
                       
                       <div className="flex flex-col lg:flex-row items-stretch">
@@ -890,7 +890,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, currentU
                             <div className="space-y-0.5 text-[11px] text-slate-600">
                               <span className="font-bold text-slate-800">Engagement Framework:</span>
                               <span className="text-slate-600 ml-1.5">
-                                Fixed-fee diagnostics • Value verification milestones • Audited P&amp;L impact
+                                Fixed-fee diagnostics â€¢ Value verification milestones â€¢ Audited P&amp;L impact
                               </span>
                             </div>
 
@@ -956,7 +956,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, currentU
                     onClick={() => setActiveMenu(null)}
                   />
 
-                  <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 pt-1">
+                  <div className="max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 pt-1">
                     <div className="bg-white rounded-2xl shadow-xl border border-slate-200/90 ring-1 ring-slate-900/5 overflow-hidden flex flex-col">
                       
                       <div className="flex flex-col lg:flex-row items-stretch">
@@ -1182,7 +1182,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, currentU
                             <div className="space-y-0.5 text-[11px] text-slate-600">
                               <span className="font-bold text-slate-800">Industry Deliverables:</span>
                               <span className="text-slate-600 ml-1.5">
-                                Compliance-tested blueprints • Benchmark operating metrics • Zero regulatory disruption
+                                Compliance-tested blueprints â€¢ Benchmark operating metrics â€¢ Zero regulatory disruption
                               </span>
                             </div>
 
