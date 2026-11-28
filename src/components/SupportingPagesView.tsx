@@ -580,9 +580,21 @@ export const SupportingPagesView: React.FC<SupportingPagesProps> = ({ route, nav
         <section className="vyntra-section vyntra-section-alt">
           <div className="vyntra-container space-y-10">
             
-            {/* Use Case Tabs: Responsive Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {USE_CASES_DATA.map((uc) => {
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+              <div>
+                <span className="text-xs font-mono font-bold uppercase text-blue-600 tracking-wider">Use Case Directory</span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] section-heading-serif mt-1">
+                  Select an Operational Use Case
+                </h2>
+              </div>
+              <p className="text-xs text-slate-500 font-mono">
+                Active Case: <strong className="text-slate-800">{currentCase.title}</strong>
+              </p>
+            </div>
+
+            {/* Use Case Cards: Responsive 3-Column Desktop Grid matching Industry Verticals */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {USE_CASES_DATA.map((uc, idx) => {
                 const isSelected = uc.id === selectedUseCaseId;
                 return (
                   <button
@@ -590,26 +602,34 @@ export const SupportingPagesView: React.FC<SupportingPagesProps> = ({ route, nav
                     type="button"
                     onClick={() => setSelectedUseCaseId(uc.id)}
                     aria-pressed={isSelected}
-                    className={`outcome-card-item min-h-[140px] group ${
+                    className={`outcome-card-item min-h-[220px] group ${
                       isSelected ? 'is-selected' : ''
                     }`}
                   >
-                    <div className="space-y-2 w-full">
-                      <span className={`card-category-label block ${
-                        isSelected ? 'text-blue-200' : 'text-blue-700'
-                      }`}>
-                        {uc.industry}
-                      </span>
-                      <h3 className="card-kpi-desc font-bold text-left line-clamp-2">
-                        {uc.title}
-                      </h3>
+                    <div className="flex flex-col space-y-3 w-full">
+                      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100/90 w-full">
+                        <span className={`card-category-label px-2.5 py-0.5 rounded transition-colors ${
+                          isSelected ? 'bg-blue-900/80 text-blue-200 border border-blue-400/30' : 'bg-slate-100 text-slate-700'
+                        }`}>
+                          {uc.industry} • 0{idx + 1}
+                        </span>
+                        <span className={`card-kpi-count ${isSelected ? 'text-blue-200' : 'text-slate-400 group-hover:text-blue-600'}`}>
+                          {isSelected ? '● Active Case' : 'Explore →'}
+                        </span>
+                      </div>
+                      <h3 className="card-title-heading text-left">{uc.title}</h3>
+                      <p className="card-desc-text text-left line-clamp-2">
+                        {uc.businessProblem}
+                      </p>
                     </div>
 
-                    <div className={`mt-3 pt-2 border-t w-full text-[11px] flex items-center justify-between ${
-                      isSelected ? 'border-blue-500/80 text-blue-200' : 'border-slate-100 text-slate-400'
+                    <div className="flex-1 min-h-[12px]" />
+
+                    <div className={`mt-4 pt-3 border-t w-full text-xs flex items-center justify-between ${
+                      isSelected ? 'border-blue-500/80 text-blue-200' : 'border-slate-100 text-slate-500'
                     }`}>
-                      <span>Case Evidence</span>
-                      <span className="font-semibold">{isSelected ? '● Selected' : 'View →'}</span>
+                      <span>7-Stage Case Evidence</span>
+                      <span className="font-mono text-[11px] font-semibold">Lean + AI Simulation</span>
                     </div>
                   </button>
                 );
