@@ -19,10 +19,12 @@ import { AuthService, VyntraUser } from '../services/authService';
 
 interface AuthGatewayProps {
   onAuthenticated: (user: VyntraUser) => void;
+  initialMode?: 'login' | 'register';
+  onClose?: () => void;
 }
 
-export const AuthGateway: React.FC<AuthGatewayProps> = ({ onAuthenticated }) => {
-  const [mode, setMode] = useState<'login' | 'register'>('login');
+export const AuthGateway: React.FC<AuthGatewayProps> = ({ onAuthenticated, initialMode = 'login', onClose }) => {
+  const [mode, setMode] = useState<'login' | 'register'>(initialMode);
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
 
   // Client form states
@@ -121,8 +123,8 @@ export const AuthGateway: React.FC<AuthGatewayProps> = ({ onAuthenticated }) => 
       style={{ backgroundColor: '#050811' }}
     >
       
-      {/* Top Right Discreet Admin Access Button */}
-      <div className="absolute top-4 right-4 sm:top-5 sm:right-6 z-20">
+      {/* Top Right Discreet Admin Access & Close Button */}
+      <div className="absolute top-4 right-4 sm:top-5 sm:right-6 z-20 flex items-center gap-2">
         <button
           type="button"
           onClick={() => {
@@ -135,6 +137,17 @@ export const AuthGateway: React.FC<AuthGatewayProps> = ({ onAuthenticated }) => 
           <ShieldCheck className="w-3.5 h-3.5 text-blue-400 group-hover:text-blue-300 transition-colors" />
           <span>Admin</span>
         </button>
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            className="flex items-center justify-center w-8 h-8 rounded-full bg-slate-900/90 border border-slate-700 hover:border-slate-500 text-slate-300 hover:text-white transition-all cursor-pointer"
+            aria-label="Close"
+            title="Return to VYNTRA"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        )}
       </div>
 
       {/* Subtle background ambient glow */}

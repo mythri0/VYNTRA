@@ -13,6 +13,8 @@ import { ENTERPRISE_OUTCOMES_PAGES } from './data/enterpriseOutcomesData';
 import { ExecutiveChatbot } from './components/ExecutiveChatbot';
 import { EnterpriseServiceFormModal } from './components/EnterpriseServiceFormModal';
 import { WelcomeToast } from './components/WelcomeToast';
+import { AuthGateway } from './components/AuthGateway';
+import { VyntraUser } from './services/authService';
 import { FileEdit } from 'lucide-react';
 
 import { analytics } from './services/analyticsService';
@@ -34,6 +36,8 @@ export function App() {
 
   const [route, setRoute] = useState<string>(getRouteFromHash);
   const [isFormModalOpen, setIsFormModalOpen] = useState<boolean>(false);
+  const [authModalMode, setAuthModalMode] = useState<'login' | 'register' | null>(null);
+  const [currentUser, setCurrentUser] = useState<VyntraUser | null>(null);
 
   // -------------------------------------------------------------------------
   // SESSION REFERENCES
@@ -220,6 +224,9 @@ export function App() {
       <Navbar
         currentRoute={route}
         navigate={navigate}
+        currentUser={currentUser}
+        onLogout={() => setCurrentUser(null)}
+        onOpenAuth={(mode) => setAuthModalMode(mode)}
       />
 
       {/* MAIN CONTENT */}
@@ -297,6 +304,20 @@ export function App() {
         navigate={navigate}
         onOpenFormModal={() => setIsFormModalOpen(true)}
       />
+
+      {/* LOGIN / SIGN UP MODAL */}
+      {authModalMode && (
+        <div className="fixed inset-0 z-50">
+          <AuthGateway
+            initialMode={authModalMode}
+            onClose={() => setAuthModalMode(null)}
+            onAuthenticated={(user) => {
+              setCurrentUser(user);
+              setAuthModalMode(null);
+            }}
+          />
+        </div>
+      )}
 
     </div>
   );

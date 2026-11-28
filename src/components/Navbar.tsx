@@ -48,6 +48,7 @@ interface NavbarProps {
   navigate: (route: string) => void;
   currentUser?: VyntraUser | null;
   onLogout?: () => void;
+  onOpenAuth?: (mode: 'login' | 'register') => void;
 }
 
 type ActiveMegaMenu = 'outcomes' | 'offerings' | 'industries' | 'usecases' | 'tools' | 'about' | null;
@@ -397,7 +398,7 @@ const OUTCOMES_STRUCTURED_DATA: Record<string, OutcomeCategoryDetail> = {
   }
 };
 
-export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, currentUser, onLogout }) => {
+export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, currentUser, onLogout, onOpenAuth }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<ActiveMegaMenu>(null);
   const [activeOutcomeTab, setActiveOutcomeTab] = useState<string>('cost-reduction');
@@ -1349,6 +1350,24 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, currentU
               <span>Book Discovery</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
+
+            {/* Login / Sign Up Options when not signed in */}
+            {!currentUser && onOpenAuth && (
+              <div className="flex items-center gap-1.5 pl-2 border-l border-[#E5EAF1]">
+                <button
+                  onClick={() => onOpenAuth('login')}
+                  className="px-3 py-1.5 rounded-lg border border-[#E5EAF1] bg-white text-xs font-bold text-[#344054] hover:bg-slate-50 hover:border-slate-300 transition-colors cursor-pointer"
+                >
+                  Log In
+                </button>
+                <button
+                  onClick={() => onOpenAuth('register')}
+                  className="px-3 py-1.5 rounded-lg bg-[#155EEF] hover:bg-[#1047BF] text-white text-xs font-bold transition-colors shadow-xs cursor-pointer"
+                >
+                  Sign Up
+                </button>
+              </div>
+            )}
 
             {/* Authenticated User Session Pill */}
             {currentUser && (
