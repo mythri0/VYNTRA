@@ -36,12 +36,18 @@ import {
   Crosshair,
   ShieldAlert,
   Zap,
-  Target
+  Target,
+  LogOut,
+  ShieldCheck,
+  UserCheck
 } from 'lucide-react';
+import { VyntraUser } from '../services/authService';
 
 interface NavbarProps {
   currentRoute: string;
   navigate: (route: string) => void;
+  currentUser?: VyntraUser | null;
+  onLogout?: () => void;
 }
 
 type ActiveMegaMenu = 'outcomes' | 'offerings' | 'industries' | 'usecases' | 'tools' | 'about' | null;
@@ -391,7 +397,7 @@ const OUTCOMES_STRUCTURED_DATA: Record<string, OutcomeCategoryDetail> = {
   }
 };
 
-export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
+export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, currentUser, onLogout }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<ActiveMegaMenu>(null);
   const [activeOutcomeTab, setActiveOutcomeTab] = useState<string>('cost-reduction');
@@ -461,15 +467,15 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
           </div>
 
           {/* DESKTOP MEGA-MENU NAVIGATION BAR */}
-          <nav className="hidden xl:flex items-center gap-2">
+          <nav className="hidden xl:flex items-center gap-1">
             
             {/* 1. OUTCOMES MEGA MENU */}
             <div>
               <button
                 onClick={() => handleNavClick('outcomes', 'Outcomes Hub')}
-                className={`flex items-center gap-1.5 px-4 py-2.5 text-[14px] font-semibold tracking-tight transition-colors rounded-lg cursor-pointer ${
+                className={`flex items-center gap-1 px-3 py-2 text-[13.5px] font-semibold tracking-tight transition-colors rounded-lg cursor-pointer ${
                   activeMenu === 'outcomes' || currentRoute.startsWith('outcomes')
-                    ? 'text-blue-600 bg-blue-50/90'
+                    ? 'text-blue-600 bg-blue-50/90 font-bold'
                     : 'text-slate-700 hover:text-blue-600 hover:bg-slate-50'
                 }`}
                 onMouseEnter={() => handleMouseEnter('outcomes')}
@@ -683,9 +689,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
             >
               <button
                 onClick={() => handleNavClick('services', 'Offerings Hub')}
-                className={`flex items-center gap-1.5 px-4 py-2.5 text-[14px] font-semibold tracking-tight transition-colors rounded-lg cursor-pointer ${
+                className={`flex items-center gap-1 px-3 py-2 text-[13.5px] font-semibold tracking-tight transition-colors rounded-lg cursor-pointer ${
                   activeMenu === 'offerings' || currentRoute === 'services'
-                    ? 'text-blue-600 bg-blue-50/90'
+                    ? 'text-blue-600 bg-blue-50/90 font-bold'
                     : 'text-slate-700 hover:text-blue-600 hover:bg-slate-50'
                 }`}
               >
@@ -929,9 +935,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
             >
               <button
                 onClick={() => handleNavClick('industries', 'Industries Hub')}
-                className={`flex items-center gap-1.5 px-4 py-2.5 text-[14px] font-semibold tracking-tight transition-colors rounded-lg cursor-pointer ${
+                className={`flex items-center gap-1 px-3 py-2 text-[13.5px] font-semibold tracking-tight transition-colors rounded-lg cursor-pointer ${
                   activeMenu === 'industries' || currentRoute === 'industries'
-                    ? 'text-blue-600 bg-blue-50/90'
+                    ? 'text-blue-600 bg-blue-50/90 font-bold'
                     : 'text-slate-700 hover:text-blue-600 hover:bg-slate-50'
                 }`}
               >
@@ -1216,7 +1222,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
             {/* 4. USE CASES DIRECT LINK */}
             <button
               onClick={() => handleNavClick('usecases', 'Use Cases')}
-              className={`px-4 py-2.5 text-[14px] font-semibold tracking-tight transition-colors rounded-lg cursor-pointer whitespace-nowrap ${
+              className={`px-3 py-2 text-[13.5px] font-semibold tracking-tight transition-colors rounded-lg cursor-pointer whitespace-nowrap ${
                 currentRoute === 'usecases'
                   ? 'text-blue-600 bg-blue-50/90 font-bold'
                   : 'text-slate-700 hover:text-blue-600 hover:bg-slate-50'
@@ -1232,7 +1238,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
               onMouseLeave={handleMouseLeave}
             >
               <button
-                className={`flex items-center gap-1.5 px-4 py-2.5 text-[14px] font-semibold tracking-tight transition-colors rounded-lg cursor-pointer ${
+                className={`flex items-center gap-1 px-3 py-2 text-[13.5px] font-semibold tracking-tight transition-colors rounded-lg cursor-pointer ${
                   activeMenu === 'tools' || ['calculator', 'vsm', 'simulator'].includes(currentRoute)
                     ? 'text-blue-600 bg-blue-50/90 font-bold'
                     : 'text-slate-700 hover:text-blue-600 hover:bg-slate-50'
@@ -1313,7 +1319,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
             {/* 6. ABOUT LINK */}
             <button
               onClick={() => handleNavClick('about', 'About Us')}
-              className={`px-4 py-2.5 text-[14px] font-semibold tracking-tight transition-colors rounded-lg cursor-pointer ${
+              className={`px-3 py-2 text-[13.5px] font-semibold tracking-tight transition-colors rounded-lg cursor-pointer ${
                 currentRoute === 'about'
                   ? 'text-blue-600 bg-blue-50/90 font-bold'
                   : 'text-slate-700 hover:text-blue-600 hover:bg-slate-50'
@@ -1324,11 +1330,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
           </nav>
 
           {/* DESKTOP RIGHT CALL-TO-ACTIONS */}
-          <div className="hidden lg:flex items-center gap-3.5 flex-shrink-0">
+          <div className="hidden lg:flex items-center gap-2.5 flex-shrink-0">
             {/* Quick Diagnostic Accelerator Trigger */}
             <button
               onClick={() => handleCtaClick('Nav Diagnostic Tool', 'calculator')}
-              className="text-xs font-semibold text-slate-600 hover:text-blue-600 flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 hover:border-slate-300 bg-slate-50 hover:bg-slate-100/70 transition-colors cursor-pointer"
+              className="text-xs font-semibold text-slate-600 hover:text-blue-600 flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-200 hover:border-slate-300 bg-slate-50 hover:bg-slate-100/70 transition-colors cursor-pointer"
             >
               <FileSpreadsheet className="w-3.5 h-3.5 text-blue-600" />
               <span>Diagnostic Tools</span>
@@ -1337,12 +1343,48 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
             {/* High-Intent Executive Discovery Call */}
             <button
               onClick={() => handleCtaClick('Nav Book Discovery', 'contact')}
-              className="btn-vyntra-navy text-xs py-2.5 px-4.5 shadow-sm flex items-center gap-2 cursor-pointer"
+              className="btn-vyntra-navy text-xs py-2 px-3 shadow-sm flex items-center gap-1.5 cursor-pointer"
             >
               <PhoneCall className="w-3.5 h-3.5" />
-              <span>Book Discovery Call</span>
+              <span>Book Discovery</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
+
+            {/* Authenticated User Session Pill */}
+            {currentUser && (
+              <div className="flex items-center gap-1.5 pl-2 border-l border-slate-200">
+                <div className="flex items-center gap-2 px-2 py-1 rounded-xl bg-slate-100/90 border border-slate-200 text-left">
+                  <div className={`w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-bold text-white shadow-xs shrink-0 ${
+                    currentUser.role === 'admin' ? 'bg-slate-900' : 'bg-blue-600'
+                  }`}>
+                    {currentUser.avatarInitials}
+                  </div>
+                  <div className="max-w-[130px]">
+                    <div className="text-[11px] font-bold text-slate-900 truncate leading-tight">
+                      {currentUser.name}
+                    </div>
+                    <div className="text-[9.5px] font-mono text-slate-500 truncate flex items-center gap-1 leading-none mt-0.5">
+                      {currentUser.role === 'admin' ? (
+                        <span className="text-slate-800 font-bold">Admin</span>
+                      ) : (
+                        <span className="text-blue-700 font-semibold">Enterprise</span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {onLogout && (
+                  <button
+                    onClick={onLogout}
+                    title="Sign Out of VYNTRA"
+                    className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                    aria-label="Logout"
+                  >
+                    <LogOut className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+            )}
           </div>
 
           {/* MOBILE MENU TOGGLE BUTTON */}
@@ -1454,6 +1496,37 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
               </button>
             </div>
           </div>
+
+          {/* Authenticated User in Mobile Menu */}
+          {currentUser && (
+            <div className="border-t border-slate-100 pt-3">
+              <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div className="flex items-center gap-2.5">
+                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold text-white shadow-xs ${
+                    currentUser.role === 'admin' ? 'bg-slate-900' : 'bg-blue-600'
+                  }`}>
+                    {currentUser.avatarInitials}
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-slate-900">{currentUser.name}</div>
+                    <div className="text-[10px] text-slate-500 font-mono">
+                      {currentUser.role === 'admin' ? 'Executive Administrator' : 'Enterprise Member'}
+                    </div>
+                  </div>
+                </div>
+
+                {onLogout && (
+                  <button
+                    onClick={onLogout}
+                    className="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    <span>Sign Out</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       )}
     </header>

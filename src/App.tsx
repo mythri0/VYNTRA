@@ -206,6 +206,12 @@ export function App() {
     'contact'
   ].includes(route);
 
+  const handleLogout = async () => {};
+
+  if (false) {
+    // auth gate removed
+  }
+
   return (
 
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
