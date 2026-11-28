@@ -1,4 +1,4 @@
-﻿import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { VyntraLogo } from './VyntraLogo';
 import { analytics } from '../services/analyticsService';
 import {
