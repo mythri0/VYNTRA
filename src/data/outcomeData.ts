@@ -805,6 +805,94 @@ export const USE_CASES_DATA: UseCase[] = [
     ],
     financialImpact: "Illustrative result: $780,000 annual underwriting operations savings and 28% increase in booked loan volume.",
     assuranceMechanism: "Monthly fair-lending algorithmic bias audit and 100% cryptographic decision evidence trail archived for bank examiners."
+  },
+  {
+    id: "pharma-batch-release-compression",
+    title: "Pharma Batch Release & Clinical Lab Turnaround Compression",
+    industry: "Healthcare & Life Sciences",
+    businessProblem: "Sterile biologics batch release was stalled 6.5 days in QA documentation review and manual QC assay reconciliation, locking up $4.2M in finished-goods cold-chain inventory.",
+    baselineMetrics: [
+      { label: "Batch Release Cycle", value: "6.5 days" },
+      { label: "Right-First-Time (RFT)", value: "86.4%" },
+      { label: "QA Review Hours / Batch", value: "18.5 hours" },
+      { label: "Cold-Chain WIP Locked", value: "$4.2M" }
+    ],
+    proposedIntervention: "Implemented automated eBR exception-by-exception review paired with standardized Lean lab cell scheduling and real-time OOS root-cause triage.",
+    simulationPilotMethod: "Ran 90-day parallel shadow validation across 120 sterile batches against FDA 21 CFR Part 11 audit trail requirements.",
+    kpiComparison: [
+      { metric: "Batch Release Cycle", before: "6.5 days", after: "2.1 days", delta: "-67.7%" },
+      { metric: "Right-First-Time (RFT)", before: "86.4%", after: "97.8%", delta: "+11.4% pts" },
+      { metric: "QA Review Hours / Batch", before: "18.5 hrs", after: "4.2 hrs", delta: "-77.3%" },
+      { metric: "Cold-Chain WIP Locked", before: "$4.2M", after: "$1.4M", delta: "-66.7%" }
+    ],
+    financialImpact: "Illustrative result: $2.8M working capital released and $540,000 annual QA/QC overtime reduction.",
+    assuranceMechanism: "21 CFR Part 11 compliant electronic signatures and weekly SPC drift monitoring on critical quality attributes."
+  },
+  {
+    id: "predictive-grid-maintenance-dispatch",
+    title: "Predictive Grid Maintenance & Outage Dispatch Optimization",
+    industry: "Energy, Utilities & Natural Resources",
+    businessProblem: "Regional substation maintenance operated on fixed calendar intervals, resulting in 19% unplanned transformer trips and 3.4-hour average crew dispatch mobilization.",
+    baselineMetrics: [
+      { label: "Unplanned Outage Rate", value: "19.0%" },
+      { label: "Mean Time to Restore", value: "3.4 hours" },
+      { label: "Crew Wrench Time", value: "38.0%" },
+      { label: "Annual Emergency Spend", value: "$1.9M / year" }
+    ],
+    proposedIntervention: "Integrated dissolved-gas telemetry anomaly scoring with dynamic crew routing and pre-staged mobile spare kits.",
+    simulationPilotMethod: "Back-tested predictive failure models on 4 years of SCADA substation logs and simulated dispatch queues across 18 service territories.",
+    kpiComparison: [
+      { metric: "Unplanned Outage Rate", before: "19.0%", after: "5.2%", delta: "-72.6%" },
+      { metric: "Mean Time to Restore", before: "3.4 hrs", after: "1.3 hrs", delta: "-61.8%" },
+      { metric: "Crew Wrench Time", before: "38.0%", after: "64.0%", delta: "+26.0% pts" },
+      { metric: "Annual Emergency Spend", before: "$1.9M", after: "$0.7M", delta: "-63.2%" }
+    ],
+    financialImpact: "Illustrative result: $1.2M annual maintenance cost avoidance and 41% improvement in SAIDI reliability index.",
+    assuranceMechanism: "NERC-compliant telemetry audit logs and monthly Finance reconciliation of contractor emergency call-out invoices."
+  },
+  {
+    id: "automated-incident-triage-finops",
+    title: "Automated Incident Triage & Cloud FinOps Telemetry",
+    industry: "Technology, Media & Telecom",
+    businessProblem: "Enterprise SaaS platform experienced 48-minute Mean Time to Resolution (MTTR) due to manual alert correlation across 14 microservices and 34% idle cloud compute waste.",
+    baselineMetrics: [
+      { label: "Mean Time to Resolution", value: "48 minutes" },
+      { label: "Alert Noise Ratio", value: "74.0%" },
+      { label: "Cloud Compute Utilization", value: "31.0%" },
+      { label: "Monthly Cloud Spend", value: "$310,000 / mo" }
+    ],
+    proposedIntervention: "Deployed topology-aware AIOps root-cause correlation with automated runbook execution and dynamic Kubernetes autoscaling policies.",
+    simulationPilotMethod: "Replayed 60 days of production incident traces in a digital twin staging cluster before enabling automated remediation.",
+    kpiComparison: [
+      { metric: "Mean Time to Resolution", before: "48 min", after: "11 min", delta: "-77.1%" },
+      { metric: "Alert Noise Ratio", before: "74.0%", after: "12.0%", delta: "-62.0% pts" },
+      { metric: "Cloud Compute Utilization", before: "31.0%", after: "68.0%", delta: "+37.0% pts" },
+      { metric: "Monthly Cloud Spend", before: "$310k", after: "$198k", delta: "-36.1%" }
+    ],
+    financialImpact: "Illustrative result: $1.34M annualized cloud infrastructure savings and 99.98% SLA uptime attainment.",
+    assuranceMechanism: "Automated weekly FinOps unit-economics scorecard and post-incident blameless SRE audit trails."
+  },
+  {
+    id: "defense-fleet-mro-synchronization",
+    title: "Mission-Ready Fleet MRO Turnaround & Parts Synchronization",
+    industry: "Public Sector, Defense & Aerospace",
+    businessProblem: "Depot-level aircraft MRO bays averaged 28-day turnaround times due to uncoordinated kitting, missing serialized spares, and 42% technician wait time.",
+    baselineMetrics: [
+      { label: "Depot Turnaround Time", value: "28.0 days" },
+      { label: "Aircraft Availability", value: "71.5%" },
+      { label: "Parts Kit Completeness", value: "62.0%" },
+      { label: "Technician Wait Time", value: "42.0%" }
+    ],
+    proposedIntervention: "Instituted Critical Chain Project Management (CCPM) buffers, automated RFID serialized kitting, and predictive component demand forecasting.",
+    simulationPilotMethod: "Modeled 12-month depot bay capacity and stochastic repair-loop lead times in VSM discrete-event simulator.",
+    kpiComparison: [
+      { metric: "Depot Turnaround Time", before: "28.0 days", after: "15.5 days", delta: "-44.6%" },
+      { metric: "Aircraft Availability", before: "71.5%", after: "91.2%", delta: "+19.7% pts" },
+      { metric: "Parts Kit Completeness", before: "62.0%", after: "96.5%", delta: "+34.5% pts" },
+      { metric: "Technician Wait Time", before: "42.0%", after: "11.0%", delta: "-73.8%" }
+    ],
+    financialImpact: "Illustrative result: $3.4M annual depot capacity unlocked without new hangar capital expenditure.",
+    assuranceMechanism: "AS9100D serialized configuration traceability and weekly readiness board KPI reconciliation."
   }
 ];
 
