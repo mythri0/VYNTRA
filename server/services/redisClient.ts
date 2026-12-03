@@ -163,38 +163,9 @@ class RedisManager {
   }
 
   private init(): void {
-    try {
-      this.client = new Redis(env.REDIS_URL, {
-        maxRetriesPerRequest: 2,
-        enableReadyCheck: true,
-        lazyConnect: true,
-        retryStrategy: (times: number) => {
-          if (times > 3) {
-            this.usingFallback = true;
-            return null; // Stop retrying after 3 attempts and use fallback
-          }
-          return Math.min(times * 200, 1000);
-        },
-      });
-
-      this.client.on('connect', () => {
-        this.usingFallback = false;
-        console.info('[VYNTRA Redis] Connected to Redis server');
-      });
-
-      this.client.on('error', (err: Error) => {
-        if (!this.usingFallback) {
-          console.warn(`[VYNTRA Redis] Connection error (${err.message}). Using in-memory fallback until Redis is available.`);
-          this.usingFallback = true;
-        }
-      });
-
-      this.client.connect().catch(() => {
-        this.usingFallback = true;
-      });
-    } catch {
-      this.usingFallback = true;
-    }
+    // Redis connection terminated — using in-memory store directly
+    this.usingFallback = true;
+    this.client = null;
   }
 
   public getStore(): RedisStore {

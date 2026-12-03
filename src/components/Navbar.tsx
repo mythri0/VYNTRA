@@ -1384,7 +1384,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate, currentU
                     </div>
                     <div className="text-[9.5px] font-mono text-slate-500 truncate flex items-center gap-1 leading-none mt-0.5">
                       {currentUser.role === 'admin' ? (
-                        <span className="text-slate-800 font-bold">Admin</span>
+                        <button
+                          type="button"
+                          onClick={() => navigate('admin')}
+                          className="text-blue-700 hover:underline font-bold cursor-pointer"
+                        >
+                          Admin Dashboard →
+                        </button>
                       ) : (
                         <span className="text-blue-700 font-semibold">Enterprise</span>
                       )}

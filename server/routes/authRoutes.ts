@@ -76,7 +76,7 @@ router.post('/login', async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
-    const user = UserStore.findByEmail(cleanEmail);
+    const user = await UserStore.findByEmail(cleanEmail);
     if (!user) {
       await AuditLogger.log({
         eventType: 'LOGIN_FAILED',
@@ -186,7 +186,7 @@ router.post('/register', async (req: Request, res: Response): Promise<void> => {
     }
 
     const cleanEmail = email.trim().toLowerCase();
-    if (UserStore.findByEmail(cleanEmail)) {
+    if (await UserStore.findByEmail(cleanEmail)) {
       res.status(409).json({ error: 'An account with this email already exists. Please switch to "Sign In".' });
       return;
     }
@@ -249,7 +249,7 @@ router.post('/refresh', async (req: Request, res: Response): Promise<void> => {
 
     setAuthCookies(res, rotated.refreshToken, rotated.session.sessionId);
 
-    const userRecord = UserStore.findById(rotated.session.userId);
+    const userRecord = await UserStore.findById(rotated.session.userId);
     const sanitized = userRecord
       ? UserStore.sanitize(userRecord)
       : {

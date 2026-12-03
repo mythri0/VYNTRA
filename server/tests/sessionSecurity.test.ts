@@ -1,4 +1,4 @@
-import assert from 'assert';
+﻿import assert from 'assert';
 import jwt from 'jsonwebtoken';
 import { env } from '../config/env';
 import { redisManager } from '../services/redisClient';
@@ -14,10 +14,10 @@ async function runTests() {
   const test = async (name: string, fn: () => Promise<void>) => {
     try {
       await fn();
-      console.log(`✅ PASS: ${name}`);
+      console.log(`âœ… PASS: ${name}`);
       passed++;
     } catch (err: any) {
-      console.error(`❌ FAIL: ${name} -> ${err.message}`);
+      console.error(`âŒ FAIL: ${name} -> ${err.message}`);
       process.exitCode = 1;
     }
   };
@@ -29,7 +29,7 @@ async function runTests() {
   });
 
   await test('2. Successful login creates Redis session & valid JWT', async () => {
-    const user = UserStore.findByEmail('client@enterprise.com')!;
+    const user = await UserStore.findByEmail('client@enterprise.com')!;
     const valid = await UserStore.verifyPassword('ClientPartner2026!', user.passwordHash);
     assert.strictEqual(valid, true);
 
@@ -47,7 +47,7 @@ async function runTests() {
   });
 
   await test('3. Invalid credentials rejected & rate limiting works', async () => {
-    const user = UserStore.findByEmail('client@enterprise.com')!;
+    const user = await UserStore.findByEmail('client@enterprise.com')!;
     const valid = await UserStore.verifyPassword('WrongPassword!', user.passwordHash);
     assert.strictEqual(valid, false);
 
@@ -72,7 +72,7 @@ async function runTests() {
   });
 
   await test('5. Refresh-token rotation & reuse detection revokes session', async () => {
-    const user = UserStore.sanitize(UserStore.findByEmail('client@enterprise.com')!);
+    const user = UserStore.sanitize(await UserStore.findByEmail('client@enterprise.com')!);
     const { session, refreshToken: rt1 } = await SessionService.createSession(user, {
       ip: '127.0.0.1',
       userAgent: 'Firefox/121 Linux',
@@ -97,7 +97,7 @@ async function runTests() {
   });
 
   await test('6. Multi-device concurrent sessions & single-device logout', async () => {
-    const user = UserStore.sanitize(UserStore.findByEmail('admin@vyntra.com')!);
+    const user = UserStore.sanitize(await UserStore.findByEmail('admin@vyntra.com')!);
     const s1 = await SessionService.createSession(user, { ip: '10.0.0.1', userAgent: 'Chrome Windows' });
     const s2 = await SessionService.createSession(user, { ip: '10.0.0.2', userAgent: 'Safari macOS' });
 

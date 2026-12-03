@@ -1,5 +1,6 @@
 import bcrypt from 'bcryptjs';
 import { UserRole } from './tokenService';
+import { getSupabaseAdmin } from './supabaseAdmin';
 
 export interface BackendUserRecord {
   id: string;
@@ -79,18 +80,83 @@ export class UserStore {
     return safe;
   }
 
-  public static findByEmail(email: string): BackendUserRecord | undefined {
-    return users.get(email.trim().toLowerCase());
+  public static async findByEmail(email: string): Promise<BackendUserRecord | undefined> {
+    const cleanEmail = email.trim().toLowerCase();
+    const sb = getSupabaseAdmin();
+    if (sb) {
+      const { data, error } = await sb
+        .from('users')
+        .select('*')
+        .eq('email', cleanEmail)
+        .maybeSingle();
+      if (!error && data) {
+        return {
+          id: data.id,
+          name: data.name,
+          email: data.email,
+          role: data.role,
+          organization: data.organization,
+          title: data.title,
+          badge: data.badge,
+          avatarInitials: data.avatar_initials,
+          joinedAt: data.joined_at,
+          passwordHash: data.password_hash,
+        };
+      }
+    }
+    return users.get(cleanEmail);
   }
 
-  public static findById(userId: string): BackendUserRecord | undefined {
+  public static async findById(userId: string): Promise<BackendUserRecord | undefined> {
+    const sb = getSupabaseAdmin();
+    if (sb) {
+      const { data, error } = await sb
+        .from('users')
+        .select('*')
+        .eq('id', userId)
+        .maybeSingle();
+      if (!error && data) {
+        return {
+          id: data.id,
+          name: data.name,
+          email: data.email,
+          role: data.role,
+          organization: data.organization,
+          title: data.title,
+          badge: data.badge,
+          avatarInitials: data.avatar_initials,
+          joinedAt: data.joined_at,
+          passwordHash: data.password_hash,
+        };
+      }
+    }
     for (const u of users.values()) {
       if (u.id === userId) return u;
     }
     return undefined;
   }
 
-  public static listAllSanitized(): SanitizedUser[] {
+  public static async listAllSanitized(): Promise<SanitizedUser[]> {
+    const sb = getSupabaseAdmin();
+    if (sb) {
+      const { data, error } = await sb
+        .from('users')
+        .select('id, name, email, role, organization, title, badge, avatar_initials, joined_at')
+        .order('created_at', { ascending: false });
+      if (!error && data) {
+        return data.map((d) => ({
+          id: d.id,
+          name: d.name,
+          email: d.email,
+          role: d.role,
+          organization: d.organization,
+          title: d.title,
+          badge: d.badge,
+          avatarInitials: d.avatar_initials,
+          joinedAt: d.joined_at,
+        }));
+      }
+    }
     return Array.from(users.values()).map((u) => this.sanitize(u));
   }
 
@@ -129,6 +195,32 @@ export class UserStore {
       joinedAt: new Date().toISOString().split('T')[0],
       passwordHash,
     };
+
+    const sb = getSupabaseAdmin();
+    if (sb) {
+      const { data: inserted, error } = await sb
+        .from('users')
+        .insert({
+          name: record.name,
+          email: record.email,
+          role: record.role,
+          organization: record.organization,
+          title: record.title,
+          badge: record.badge,
+          avatar_initials: record.avatarInitials,
+          password_hash: record.passwordHash,
+          joined_at: record.joinedAt,
+        })
+        .select('*')
+        .single();
+
+      if (!error && inserted) {
+        return {
+          ...record,
+          id: inserted.id,
+        };
+      }
+    }
 
     users.set(cleanEmail, record);
     return record;

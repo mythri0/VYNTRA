@@ -14,7 +14,8 @@ import { ExecutiveChatbot } from './components/ExecutiveChatbot';
 import { EnterpriseServiceFormModal } from './components/EnterpriseServiceFormModal';
 import { WelcomeToast } from './components/WelcomeToast';
 import { AuthGateway } from './components/AuthGateway';
-import { VyntraUser } from './services/authService';
+import { AdminDashboardView } from './components/AdminDashboardView';
+import { AuthService, VyntraUser } from './services/authService';
 import { FileEdit } from 'lucide-react';
 
 import { analytics } from './services/analyticsService';
@@ -37,7 +38,29 @@ export function App() {
   const [route, setRoute] = useState<string>(getRouteFromHash);
   const [isFormModalOpen, setIsFormModalOpen] = useState<boolean>(false);
   const [authModalMode, setAuthModalMode] = useState<'login' | 'register' | null>(null);
-  const [currentUser, setCurrentUser] = useState<VyntraUser | null>(null);
+  const [currentUser, setCurrentUser] = useState<VyntraUser | null>(() => AuthService.getCurrentUser());
+
+  useEffect(() => {
+    let mounted = true;
+    AuthService.restoreSession().then((user) => {
+      if (mounted && user) {
+        setCurrentUser(user);
+      }
+    });
+
+    const unsubscribe = AuthService.onAuthSync((event) => {
+      if (event.type === 'LOGOUT') {
+        setCurrentUser(null);
+      } else if (event.type === 'LOGIN' && event.user) {
+        setCurrentUser(event.user);
+      }
+    });
+
+    return () => {
+      mounted = false;
+      unsubscribe();
+    };
+  }, []);
 
   // -------------------------------------------------------------------------
   // SESSION REFERENCES
@@ -216,6 +239,15 @@ export function App() {
     // auth gate removed
   }
 
+  if (route === 'admin' && currentUser?.role === 'admin') {
+    return (
+      <AdminDashboardView
+        currentUser={currentUser}
+        onExitAdmin={() => navigate('outcomes')}
+      />
+    );
+  }
+
   return (
 
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
@@ -225,7 +257,10 @@ export function App() {
         currentRoute={route}
         navigate={navigate}
         currentUser={currentUser}
-        onLogout={() => setCurrentUser(null)}
+        onLogout={async () => {
+          await AuthService.logout();
+          setCurrentUser(null);
+        }}
         onOpenAuth={(mode) => setAuthModalMode(mode)}
       />
 
@@ -314,6 +349,9 @@ export function App() {
             onAuthenticated={(user) => {
               setCurrentUser(user);
               setAuthModalMode(null);
+              if (user.role === 'admin') {
+                navigate('admin');
+              }
             }}
           />
         </div>
